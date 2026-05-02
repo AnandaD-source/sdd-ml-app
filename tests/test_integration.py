@@ -9,6 +9,7 @@ import pandas as pd
 from pathlib import Path
 from src.churn_model.data import load_csv, validate_schema, clean_data, get_cleaned_dataset
 from src.churn_model.model import split_data, train_model, predict
+from src.churn_model.serialization import save_model, load_model
 
 
 class TestLoadValidateWorkflow:
@@ -151,3 +152,39 @@ class TestCompleteTrainingPipeline:
                 if len(X_test) > 0:
                     predictions = predict(model, X_test)
                     assert len(predictions) == len(X_test)
+
+
+class TestSerializationWorkflow:
+    """
+    T054: Integration test for save-load-predict cycle.
+    
+    Complete workflow: train → save to .joblib → load → predict
+    """
+    
+    def test_serialization_workflow(self, sample_large_dataset, temp_dir):
+        """
+        Given: Clean dataset with 1000 rows
+        When: Train model → save → load → predict workflow
+        Then: Predictions from loaded model are valid
+        """
+        # Split and train
+        X_train, X_test, y_train, y_test = split_data(sample_large_dataset)
+        model = train_model(X_train, y_train)
+        
+        # Save model
+        model_path = temp_dir / 'workflow_model.joblib'
+        save_model(model, str(model_path))
+        
+        # Verify file exists
+        assert model_path.exists()
+        
+        # Load model
+        loaded_model = load_model(str(model_path))
+        
+        # Generate predictions
+        predictions = predict(loaded_model, X_test)
+        
+        # Verify predictions
+        assert len(predictions) == 200
+        assert set(predictions.unique()).issubset({0, 1})
+

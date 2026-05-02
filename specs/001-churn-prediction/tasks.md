@@ -175,22 +175,22 @@ Build a machine learning pipeline that loads customer data from CSV, performs da
 
 > **NOTE: Write these tests FIRST - ensure they FAIL before implementation**
 
-- [ ] T049 [P] [US4] Contract test for file creation in tests/test_serialization.py::test_save_model_creates_file
-- [ ] T050 [P] [US4] Contract test for file size validation in tests/test_serialization.py::test_save_model_file_size
-- [ ] T051 [P] [US4] Unit test for model deserialization in tests/test_serialization.py::test_load_model_returns_logistic_regression
-- [ ] T052 [P] [US4] Unit test for prediction consistency in tests/test_serialization.py::test_load_model_predictions_match_original
-- [ ] T053 [P] [US4] Error handling test for missing write permissions in tests/test_serialization.py::test_save_model_permission_error
-- [ ] T054 [US4] Integration test for save-load-predict cycle in tests/test_integration.py::test_serialization_workflow
+- [X] T049 [P] [US4] Contract test for file creation in tests/test_serialization.py::test_save_model_creates_file
+- [X] T050 [P] [US4] Contract test for file size validation in tests/test_serialization.py::test_save_model_file_size
+- [X] T051 [P] [US4] Unit test for model deserialization in tests/test_serialization.py::test_load_model_returns_logistic_regression
+- [X] T052 [P] [US4] Unit test for prediction consistency in tests/test_serialization.py::test_load_model_predictions_match_original
+- [X] T053 [P] [US4] Error handling test for missing write permissions in tests/test_serialization.py::test_save_model_permission_error
+- [X] T054 [US4] Integration test for save-load-predict cycle in tests/test_integration.py::test_serialization_workflow
 
 ### Implementation for User Story 4
 
-- [ ] T055 [US4] Implement save_model() function in src/churn_model/serialization.py (accepts model, output_path; saves via joblib.dump())
-- [ ] T056 [US4] Use joblib.dump() for Scikit-learn native serialization to .joblib format
-- [ ] T057 [US4] Implement load_model() function in src/churn_model/serialization.py (accepts filepath; returns deserialized model)
-- [ ] T058 [US4] Add file size validation (> 0 bytes) after save_model()
-- [ ] T059 [US4] Add error handling for OSError (permission denied) in save_model() with clear messages
-- [ ] T060 [US4] Add logging for serialization success (file path, file size) in save_model()
-- [ ] T061 [US4] Add logging for deserialization success (model type, loaded from path) in load_model()
+- [X] T055 [US4] Implement save_model() function in src/churn_model/serialization.py (accepts model, output_path; saves via joblib.dump())
+- [X] T056 [US4] Use joblib.dump() for Scikit-learn native serialization to .joblib format
+- [X] T057 [US4] Implement load_model() function in src/churn_model/serialization.py (accepts filepath; returns deserialized model)
+- [X] T058 [US4] Add file size validation (> 0 bytes) after save_model()
+- [X] T059 [US4] Add error handling for OSError (permission denied) in save_model() with clear messages
+- [X] T060 [US4] Add logging for serialization success (file path, file size) in save_model()
+- [X] T061 [US4] Add logging for deserialization success (model type, loaded from path) in load_model()
 
 **Checkpoint**: User Story 4 complete - model serialization and deserialization fully functional
 
