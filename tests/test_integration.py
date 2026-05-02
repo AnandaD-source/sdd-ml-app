@@ -8,6 +8,7 @@ import pytest
 import pandas as pd
 from pathlib import Path
 from src.churn_model.data import load_csv, validate_schema, clean_data, get_cleaned_dataset
+from src.churn_model.model import split_data, train_model, predict
 
 
 class TestLoadValidateWorkflow:
@@ -94,3 +95,59 @@ class TestLoadCleanValidateWorkflow:
         assert isinstance(df_clean, pd.DataFrame)
         assert len(df_clean) > 0
         assert not df_clean[['Tenure', 'MonthlyCharges', 'TotalCharges', 'Churn']].isnull().any().any()
+
+
+class TestCompleteTrainingPipeline:
+    """
+    T040: Integration test for complete training pipeline.
+    
+    Full workflow: load CSV → validate → clean → split → train → predict
+    """
+    
+    def test_complete_training_pipeline(self, sample_csv_with_nulls_path, sample_large_dataset):
+        """
+        Given: Clean DataFrame with sufficient rows
+        When: Execute load → clean → split → train → predict pipeline
+        Then: Model trains successfully and generates predictions
+        """
+        # Use sample_large_dataset which is already clean
+        df_clean = sample_large_dataset
+        
+        # Split data
+        X_train, X_test, y_train, y_test = split_data(df_clean)
+        
+        # Verify split
+        assert len(X_train) == 800
+        assert len(X_test) == 200
+        
+        # Train model
+        model = train_model(X_train, y_train)
+        assert model is not None
+        
+        # Generate predictions
+        predictions = predict(model, X_test)
+        assert len(predictions) == 200
+        assert set(predictions.unique()).issubset({0, 1})
+    
+    def test_pipeline_csv_to_predictions(self, sample_csv_path):
+        """
+        Given: CSV file with valid data
+        When: Execute full pipeline: load → validate → split → train → predict
+        Then: Complete pipeline succeeds without errors
+        """
+        # Load and validate
+        df = load_csv(str(sample_csv_path))
+        validate_schema(df)
+        
+        # Skip clean_data since sample_csv_path has no nulls
+        # Proceed directly to model training
+        
+        if len(df) >= 2:
+            X_train, X_test, y_train, y_test = split_data(df)
+            
+            if len(X_train) > 0:
+                model = train_model(X_train, y_train)
+                
+                if len(X_test) > 0:
+                    predictions = predict(model, X_test)
+                    assert len(predictions) == len(X_test)

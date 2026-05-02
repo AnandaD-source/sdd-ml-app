@@ -142,23 +142,23 @@ Build a machine learning pipeline that loads customer data from CSV, performs da
 
 > **NOTE: Write these tests FIRST - ensure they FAIL before implementation**
 
-- [ ] T035 [P] [US3] Unit test for exact 80/20 split ratio in tests/test_model.py::test_split_data_exact_ratio
-- [ ] T036 [P] [US3] Unit test for zero data leakage in tests/test_model.py::test_split_data_no_leakage
-- [ ] T037 [P] [US3] Unit test for reproducible split with random_state=42 in tests/test_model.py::test_split_data_reproducibility
-- [ ] T038 [P] [US3] Unit test for model training success in tests/test_model.py::test_train_model_logistic_regression
-- [ ] T039 [P] [US3] Unit test for model predictions on test set in tests/test_model.py::test_model_predictions_format
-- [ ] T040 [US3] Integration test for full training pipeline in tests/test_integration.py::test_complete_training_pipeline
+- [X] T035 [P] [US3] Unit test for exact 80/20 split ratio in tests/test_model.py::test_split_data_exact_ratio
+- [X] T036 [P] [US3] Unit test for zero data leakage in tests/test_model.py::test_split_data_no_leakage
+- [X] T037 [P] [US3] Unit test for reproducible split with random_state=42 in tests/test_model.py::test_split_data_reproducibility
+- [X] T038 [P] [US3] Unit test for model training success in tests/test_model.py::test_train_model_logistic_regression
+- [X] T039 [P] [US3] Unit test for model predictions on test set in tests/test_model.py::test_model_predictions_format
+- [X] T040 [US3] Integration test for full training pipeline in tests/test_integration.py::test_complete_training_pipeline
 
 ### Implementation for User Story 3
 
-- [ ] T041 [US3] Implement split_data() function in src/churn_model/model.py (accepts DataFrame, returns X_train, X_test, y_train, y_test)
-- [ ] T042 [US3] Use sklearn.model_selection.train_test_split() with test_size=0.2, random_state=42
-- [ ] T043 [US3] Extract features (Tenure, MonthlyCharges, TotalCharges) and target (Churn) in split_data()
-- [ ] T044 [US3] Implement train_model() function in src/churn_model/model.py (accepts X_train, y_train; returns LogisticRegression)
-- [ ] T045 [US3] Use sklearn.linear_model.LogisticRegression(random_state=42, max_iter=1000) for consistent training
-- [ ] T046 [US3] Implement predict() function in src/churn_model/model.py (accepts model and X_test; returns predictions)
-- [ ] T047 [US3] Add logging for split metrics (train size, test size, feature count) in split_data()
-- [ ] T048 [US3] Add logging for model training completion in train_model() (samples trained, feature count)
+- [X] T041 [US3] Implement split_data() function in src/churn_model/model.py (accepts DataFrame, returns X_train, X_test, y_train, y_test)
+- [X] T042 [US3] Use sklearn.model_selection.train_test_split() with test_size=0.2, random_state=42
+- [X] T043 [US3] Extract features (Tenure, MonthlyCharges, TotalCharges) and target (Churn) in split_data()
+- [X] T044 [US3] Implement train_model() function in src/churn_model/model.py (accepts X_train, y_train; returns LogisticRegression)
+- [X] T045 [US3] Use sklearn.linear_model.LogisticRegression(random_state=42, max_iter=1000) for consistent training
+- [X] T046 [US3] Implement predict() function in src/churn_model/model.py (accepts model and X_test; returns predictions)
+- [X] T047 [US3] Add logging for split metrics (train size, test size, feature count) in split_data()
+- [X] T048 [US3] Add logging for model training completion in train_model() (samples trained, feature count)
 
 **Checkpoint**: User Story 3 complete - data splitting and model training fully functional with 80/20 split enforced
 
