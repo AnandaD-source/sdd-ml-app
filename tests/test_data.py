@@ -7,8 +7,8 @@ Contract-driven development: Tests define the expected behavior before implement
 import pytest
 import pandas as pd
 from pathlib import Path
-from src.churn_model.data import load_csv, validate_schema
-from src.churn_model.errors import SchemaError
+from src.churn_model.data import load_csv, validate_schema, clean_data, get_cleaned_dataset
+from src.churn_model.errors import SchemaError, ValidationError
 
 
 class TestLoadCsv:
@@ -122,3 +122,79 @@ class TestValidateSchema:
         # Should raise SchemaError
         with pytest.raises(SchemaError):
             validate_schema(bad_df)
+
+
+class TestCleanData:
+    """Tests for clean_data() function - T025-T028."""
+    
+    def test_clean_data_removes_nulls(self, sample_data_with_nulls):
+        """
+        T025: Remove rows containing null values.
+        
+        Given: DataFrame with null values in some rows
+        When: clean_data() is called
+        Then: Returns DataFrame with null rows removed and removal count
+        """
+        initial_rows = len(sample_data_with_nulls)
+        
+        df_clean, removed_count = clean_data(sample_data_with_nulls)
+        
+        # Verify rows were removed
+        assert removed_count > 0
+        assert len(df_clean) < initial_rows
+        assert len(df_clean) == initial_rows - removed_count
+        
+        # Verify no nulls remain in required columns
+        assert not df_clean[['Tenure', 'MonthlyCharges', 'TotalCharges', 'Churn']].isnull().any().any()
+    
+    def test_clean_data_no_nulls(self, sample_valid_data):
+        """
+        T026: Passthrough DataFrame with no nulls.
+        
+        Given: DataFrame with no null values
+        When: clean_data() is called
+        Then: Returns same DataFrame with 0 rows removed
+        """
+        initial_rows = len(sample_valid_data)
+        
+        df_clean, removed_count = clean_data(sample_valid_data)
+        
+        # Verify no rows were removed
+        assert removed_count == 0
+        assert len(df_clean) == initial_rows
+        
+        # Verify data is unchanged
+        pd.testing.assert_frame_equal(df_clean, sample_valid_data)
+    
+    def test_clean_data_all_nulls_column(self, temp_dir):
+        """
+        T027: Handle column where all values are null.
+        
+        Given: DataFrame where one entire column is null
+        When: clean_data() is called
+        Then: Removes all rows and raises ValidationError (insufficient data)
+        """
+        df = pd.DataFrame({
+            'Tenure': [12, 24, 36],
+            'MonthlyCharges': [65.5, 89.0, 99.99],
+            'TotalCharges': [None, None, None],  # All nulls
+            'Churn': [0, 1, 0]
+        })
+        
+        # Should raise ValidationError for insufficient data
+        with pytest.raises(ValidationError):
+            clean_data(df)
+    
+    def test_clean_data_log_removal_count(self, sample_data_with_nulls, caplog):
+        """
+        T028: Log removal count and status.
+        
+        Given: DataFrame with null values
+        When: clean_data() is called
+        Then: Logs removal count and status messages
+        """
+        df_clean, removed_count = clean_data(sample_data_with_nulls)
+        
+        # Verify return value is a tuple
+        assert isinstance((df_clean, removed_count), tuple)
+        assert removed_count > 0

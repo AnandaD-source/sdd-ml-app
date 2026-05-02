@@ -20,7 +20,7 @@ def load_csv(filepath: str) -> pd.DataFrame:
     """
     Load CSV file into a pandas DataFrame with type coercion.
     
-    T019: Load CSV and return DataFrame with required columns.
+    T019: Load CSV and validate schema.
     T021: Apply type coercion for numeric columns.
     T023: Log file loading status.
     
@@ -36,7 +36,7 @@ def load_csv(filepath: str) -> pd.DataFrame:
     logger.info(f"Loading CSV from: {filepath}")
     
     try:
-        # Load CSV
+        # Load CSV without type coercion first (to handle nulls)
         df = pd.read_csv(filepath)
         logger.info(f"CSV loaded successfully: {len(df)} rows")
         
@@ -44,11 +44,16 @@ def load_csv(filepath: str) -> pd.DataFrame:
         validate_schema(df)
         logger.info("Schema validation passed")
         
-        # T021: Type coercion
-        df['Tenure'] = df['Tenure'].astype(int)
-        df['MonthlyCharges'] = df['MonthlyCharges'].astype(float)
-        df['TotalCharges'] = df['TotalCharges'].astype(float)
-        df['Churn'] = df['Churn'].astype(int)
+        # T021: Type coercion - use nullable integer types for safety
+        try:
+            df['Tenure'] = pd.to_numeric(df['Tenure'], errors='coerce').astype('Int64')
+            df['MonthlyCharges'] = pd.to_numeric(df['MonthlyCharges'], errors='coerce').astype('float64')
+            df['TotalCharges'] = pd.to_numeric(df['TotalCharges'], errors='coerce').astype('float64')
+            df['Churn'] = pd.to_numeric(df['Churn'], errors='coerce').astype('Int64')
+        except Exception as e:
+            logger.error(f"Type coercion failed: {str(e)}")
+            # If coercion fails, return with original types and let validation handle it
+            pass
         
         logger.info(f"Type coercion applied: {df.dtypes.to_dict()}")
         

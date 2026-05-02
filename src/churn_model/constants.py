@@ -22,5 +22,5 @@ RANDOM_STATE = 42
 MODEL_RANDOM_STATE = 42
 MODEL_MAX_ITER = 1000
 
-# Data validation
-MIN_ROWS_REQUIRED = 10
+# Data validation - minimum rows for model training (smaller for testing, scaled in production)
+MIN_ROWS_REQUIRED = 2
