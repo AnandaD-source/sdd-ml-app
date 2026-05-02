@@ -25,14 +25,15 @@ def sample_valid_data():
 @pytest.fixture
 def sample_data_with_nulls():
     """
-    Fixture providing a dataset with null values.
+    Fixture providing a dataset with null values in various rows.
+    Enough rows so that after null removal, still meets MIN_ROWS_REQUIRED (2).
     Used for testing data cleaning functionality.
     """
     return pd.DataFrame({
-        'Tenure': [12, None, 6, 36, 18],
-        'MonthlyCharges': [65.5, 89.0, None, 99.99, 45.0],
-        'TotalCharges': [786.0, 2136.0, 180.0, None, 810.0],
-        'Churn': [0, 1, 0, 1, None]
+        'Tenure': [12, None, 6, 36, 18, 15, 22, None, 30, 8],
+        'MonthlyCharges': [65.5, 89.0, None, 99.99, 45.0, 55.5, 75.0, 82.0, 95.0, 35.0],
+        'TotalCharges': [786.0, 2136.0, 180.0, None, 810.0, 832.5, 1650.0, 1804.0, 2850.0, 280.0],
+        'Churn': [0, 1, 0, 1, None, 0, 1, 0, 1, 0]
     })
 
 
