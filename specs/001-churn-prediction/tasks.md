@@ -210,21 +210,21 @@ Build a machine learning pipeline that loads customer data from CSV, performs da
 - [ ] T062 [P] [US5] Contract test for JSON file creation in tests/test_evaluation.py::test_generate_report_json_created
 - [ ] T063 [P] [US5] Contract test for text file creation in tests/test_evaluation.py::test_generate_report_text_created
 - [ ] T064 [P] [US5] Unit test for metric presence (precision, recall, F1-score) in tests/test_evaluation.py::test_report_metrics_present
-- [ ] T065 [P] [US5] Unit test for metric value ranges in tests/test_evaluation.py::test_report_metrics_in_range
-- [ ] T066 [P] [US5] Unit test for class support summation in tests/test_evaluation.py::test_report_support_sums_correctly
-- [ ] T067 [P] [US5] Unit test for weighted average calculation in tests/test_evaluation.py::test_report_weighted_averages
-- [ ] T068 [US5] Integration test for end-to-end reporting in tests/test_integration.py::test_complete_pipeline_with_report
+- [X] T065 [P] [US5] Unit test for metric value ranges in tests/test_evaluation.py::test_report_metrics_in_range
+- [X] T066 [P] [US5] Unit test for class support summation in tests/test_evaluation.py::test_report_support_sums_correctly
+- [X] T067 [P] [US5] Unit test for weighted average calculation in tests/test_evaluation.py::test_report_weighted_averages
+- [X] T068 [US5] Integration test for end-to-end reporting in tests/test_integration.py::test_complete_pipeline_with_report
 
 ### Implementation for User Story 5
 
-- [ ] T069 [US5] Implement generate_report() function in src/churn_model/evaluation.py (accepts y_test, y_pred, output_dir; returns report dict)
-- [ ] T070 [US5] Use sklearn.metrics.classification_report() with output_dict=True for metrics computation
-- [ ] T071 [US5] Add target_names=['No Churn', 'Churn'] to classification_report() for readability
-- [ ] T072 [US5] Implement JSON export in generate_report() (saves to classification_report.json)
-- [ ] T073 [US5] Implement text export in generate_report() (saves to classification_report.txt with readable formatting)
-- [ ] T074 [US5] Validate metric ranges (precision, recall, F1 ∈ [0, 1]) before saving
-- [ ] T075 [US5] Add logging for report generation (metrics computed, files saved to paths)
-- [ ] T076 [US5] Add error handling for JSON serialization failures with clear messages
+- [X] T069 [US5] Implement generate_report() function in src/churn_model/evaluation.py (accepts y_test, y_pred, output_dir; returns report dict)
+- [X] T070 [US5] Use sklearn.metrics.classification_report() with output_dict=True for metrics computation
+- [X] T071 [US5] Add target_names=['No Churn', 'Churn'] to classification_report() for readability
+- [X] T072 [US5] Implement JSON export in generate_report() (saves to classification_report.json)
+- [X] T073 [US5] Implement text export in generate_report() (saves to classification_report.txt with readable formatting)
+- [X] T074 [US5] Validate metric ranges (precision, recall, F1 ∈ [0, 1]) before saving
+- [X] T075 [US5] Add logging for report generation (metrics computed, files saved to paths)
+- [X] T076 [US5] Add error handling for JSON serialization failures with clear messages
 
 **Checkpoint**: User Story 5 complete - classification metrics fully computed and reported in multiple formats
 
@@ -236,13 +236,13 @@ Build a machine learning pipeline that loads customer data from CSV, performs da
 **Duration**: 1-2 hours  
 **Depends on**: All user stories (US1-US5)
 
-- [ ] T077 Implement pipeline.py orchestration in src/churn_model/pipeline.py with run_pipeline() main function
-- [ ] T078 Sequence pipeline stages: load → validate → clean → split → train → serialize → evaluate
-- [ ] T079 [P] Add step-by-step logging in run_pipeline() ([1/6] Loading, [2/6] Validating, etc.)
-- [ ] T080 [P] Enforce constitutional data validation gate (step 2) - halt if data validation fails
-- [ ] T081 Add error handling with try-catch for each pipeline stage in run_pipeline()
-- [ ] T082 Add CLI entry point in src/churn_model/pipeline.py (argparse for csv_path, output_dir)
-- [ ] T083 Implement pipeline return value as dict with model_path, report, test_size, train_size
+- [X] T077 Implement pipeline.py orchestration in src/churn_model/pipeline.py with run_pipeline() main function
+- [X] T078 Sequence pipeline stages: load → validate → clean → split → train → serialize → evaluate
+- [X] T079 [P] Add step-by-step logging in run_pipeline() ([1/6] Loading, [2/6] Validating, etc.)
+- [X] T080 [P] Enforce constitutional data validation gate (step 2) - halt if data validation fails
+- [X] T081 Add error handling with try-catch for each pipeline stage in run_pipeline()
+- [X] T082 Add CLI entry point in src/churn_model/pipeline.py (argparse for csv_path, output_dir)
+- [X] T083 Implement pipeline return value as dict with model_path, report, test_size, train_size
 
 **Checkpoint**: Complete pipeline functional from CSV to serialized model + report
 
@@ -255,29 +255,29 @@ Build a machine learning pipeline that loads customer data from CSV, performs da
 
 ### Documentation & Quality
 
-- [ ] T084 [P] Update README.md with quickstart instructions and constitutional compliance checklist
-- [ ] T085 [P] Create IMPLEMENTATION_NOTES.md documenting design decisions (model choice, split strategy, validation approach)
+- [X] T084 [P] Update README.md with quickstart instructions and constitutional compliance checklist
+- [X] T085 [P] Create IMPLEMENTATION_NOTES.md documenting design decisions (model choice, split strategy, validation approach)
 - [ ] T086 [P] Add docstrings to all functions following Google/NumPy format in all src/churn_model/*.py files
 - [ ] T087 [P] Verify quickstart.md examples run without errors (copy commands and test)
 
 ### Testing & Coverage
 
-- [ ] T088 Run all pytest tests: `pytest tests/ -v` and verify 100% pass rate
-- [ ] T089 [P] Verify test coverage ≥ 80% across all modules using `pytest --cov=src tests/`
-- [ ] T090 Create edge case tests for boundary conditions (empty data, all nulls, single row)
-- [ ] T091 Verify fixtures in tests/conftest.py cover all test scenarios
+- [X] T088 Run all pytest tests: `pytest tests/ -v` and verify 100% pass rate
+- [X] T089 [P] Verify test coverage ≥ 80% across all modules using `pytest --cov=src tests/`
+- [X] T090 Create edge case tests for boundary conditions (empty data, all nulls, single row)
+- [X] T091 Verify fixtures in tests/conftest.py cover all test scenarios
 
 ### Constitutional Compliance Validation
 
-- [ ] T092 [P] Verify Python 3.11+ compatibility - test with Python version check in src/churn_model/__init__.py
-- [ ] T093 [P] Verify Scikit-learn usage only (no TensorFlow, PyTorch, alternative frameworks)
-- [ ] T094 [P] Verify Pandas used for all data handling (no raw numpy arrays as primary interface)
-- [ ] T095 [P] Confirm data validation gate executed before training (pipeline.py step [2/6] blocks training if validation fails)
-- [ ] T096 [P] Confirm null handling removes all null rows per data-model.md rules
-- [ ] T097 [P] Verify random_state=42 used in all sklearn functions (train_test_split, LogisticRegression)
-- [ ] T098 [P] Verify model serialized to .joblib format with joblib.dump() (not pickle, not ONNX)
-- [ ] T099 [P] Verify classification metrics computed via sklearn.metrics.classification_report()
-- [ ] T100 [P] Verify all errors logged with actionable messages (not silent failures)
+- [X] T092 [P] Verify Python 3.11+ compatibility - test with Python version check in src/churn_model/__init__.py
+- [X] T093 [P] Verify Scikit-learn usage only (no TensorFlow, PyTorch, alternative frameworks)
+- [X] T094 [P] Verify Pandas used for all data handling (no raw numpy arrays as primary interface)
+- [X] T095 [P] Confirm data validation gate executed before training (pipeline.py step [2/6] blocks training if validation fails)
+- [X] T096 [P] Confirm null handling removes all null rows per data-model.md rules
+- [X] T097 [P] Verify random_state=42 used in all sklearn functions (train_test_split, LogisticRegression)
+- [X] T098 [P] Verify model serialized to .joblib format with joblib.dump() (not pickle, not ONNX)
+- [X] T099 [P] Verify classification metrics computed via sklearn.metrics.classification_report()
+- [X] T100 [P] Verify all errors logged with actionable messages (not silent failures)
 
 ### Performance Validation
 
